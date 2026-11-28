@@ -627,11 +627,11 @@ const SEED_META={'supremacy':['m','Frutado'],'vulcan-feu':['u','Frutado'],'rayha
 SEED_PRODUCTS.forEach(p=>{const m=SEED_META[p.id];if(m){p.gender=m[0];p.fam=m[1];}});
 const GENDERS={m:'Masculino',f:'Feminino',u:'Unissex'};
 const FAMS=['Doce','Fresco','Frutado','Amadeirado','Floral'];
-const SEED_SETTINGS={store:'NF Store',whatsapp:'',instagram:'nf.store_',pix:5,maxInst:3,city:'Rio de Janeiro',pin:'1234'};
+const SEED_SETTINGS={store:'NF Store',whatsapp:'5521992941744',instagram:'nf.store_',pix:5,maxInst:3,city:'Rio de Janeiro',pin:'1234'};
 
 /* ---------- Estado ---------- */
 let S=load();
-function load(){try{const r=localStorage.getItem(KEY);if(r){const d=JSON.parse(r);if(d&&d.products){d.products.forEach(p=>{const m=SEED_META[p.id];if(p.gender===undefined)p.gender=m?m[0]:'';if(p.fam===undefined)p.fam=m?m[1]:'';});return d;}}}catch(e){}return fresh();}
+function load(){try{const r=localStorage.getItem(KEY);if(r){const d=JSON.parse(r);if(d&&d.products){d.products.forEach(p=>{const m=SEED_META[p.id];if(p.gender===undefined)p.gender=m?m[0]:'';if(p.fam===undefined)p.fam=m?m[1]:'';});d.settings=d.settings||{...SEED_SETTINGS};if(!d.settings.whatsapp)d.settings.whatsapp=SEED_SETTINGS.whatsapp;return d;}}}catch(e){}return fresh();}
 function fresh(){return {cats:structuredClone(SEED_CATS),products:structuredClone(SEED_PRODUCTS),settings:{...SEED_SETTINGS},orders:[],cart:{}};}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S));return true;}catch(e){toast('Espaço do navegador cheio. Use fotos menores.');return false;}}
 const PH='data:image/svg+xml;charset=utf-8,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 500"><rect width="400" height="500" fill="#1b1917"/><text x="200" y="262" text-anchor="middle" font-family="Georgia,serif" font-size="40" fill="#b48c4c">NF</text></svg>');
